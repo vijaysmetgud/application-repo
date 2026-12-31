@@ -14,13 +14,13 @@ on:
 jobs:
 
   deploy-v1:
-    if: ${{ inputs.TAG_TO_DEPLOY == 'v1-main' }}
+    if: ${{ inputs.TAG_TO_DEPLOY == 'v1.0.0' }}
     uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v1-main
     with:
       tag: v1.0.0
 
   deploy-v2:
-    if: ${{ inputs.TAG_TO_DEPLOY == 'v2' }}
+    if: ${{ inputs.TAG_TO_DEPLOY == 'v2.0.0' }}
     uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v2
     with:
       tag: v2.0.0
