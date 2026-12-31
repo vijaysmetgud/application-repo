@@ -1,0 +1,24 @@
+name: Application Deployment
+
+on:
+  push:
+    branches:
+      - main
+      - feature
+
+  workflow_dispatch:
+    inputs:
+      TAG_TO_DEPLOY:
+        description: Select Shared Library Version
+        required: true
+        type: choice
+        options:
+          - v1-main
+          - v2
+
+jobs:
+
+  deploy:
+    uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v1-main
+    with:
+      tag: v1-main
