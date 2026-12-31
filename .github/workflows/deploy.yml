@@ -1,15 +1,10 @@
 name: Application Deployment
 
 on:
-  push:
-    branches:
-      - main
-      - feature
-
   workflow_dispatch:
     inputs:
       TAG_TO_DEPLOY:
-        description: Select Shared Library Version
+        description: Select Shared Library Tag
         required: true
         type: choice
         options:
@@ -19,6 +14,7 @@ on:
 jobs:
 
   deploy:
-    uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v2
+    uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@${{ inputs.TAG_TO_DEPLOY }}
+
     with:
-      tag: v2
+      tag: ${{ inputs.TAG_TO_DEPLOY }}
