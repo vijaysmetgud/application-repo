@@ -21,4 +21,4 @@ jobs:
   deploy:
     uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v1-main
     with:
-      tag: v1-main
+      tag: v2
