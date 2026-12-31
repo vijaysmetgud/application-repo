@@ -9,7 +9,7 @@ on:
         type: choice
         options:
           - v1-main
-          - v2
+          - v1.0.0
 
 jobs:
 
@@ -20,7 +20,7 @@ jobs:
       tag: v1-main
 
   deploy-v2:
-    if: ${{ inputs.TAG_TO_DEPLOY == 'v2' }}
-    uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v2
+    if: ${{ inputs.TAG_TO_DEPLOY == 'v1.0.0' }}
+    uses: vijaysmetgud/shared-library/.github/workflows/shared.yml@v1.0.0
     with:
-      tag: v2
+      tag: v1.0.0
